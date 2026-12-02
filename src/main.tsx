@@ -9,7 +9,7 @@ import {
   Scale,
   Landmark,
 } from "lucide-react";
-import { Brand, Language, Notice, useText } from "./components/UI";
+import { Brand, GuidedNav, Language, Notice, useText } from "./components/UI";
 import { Home } from "./pages/Home";
 import {
   Dashboard,
@@ -18,7 +18,9 @@ import {
   Loan,
   Institution,
 } from "./pages/Workspace";
+import type { Key } from "./i18n/copy";
 import "./styles.css";
+
 const views = [
   ["borrower", "overview", LayoutDashboard, Dashboard],
   ["ledger", "ledger", BookOpen, Ledger],
@@ -26,6 +28,7 @@ const views = [
   ["loan", "loan", Scale, Loan],
   ["institution", "institution", Landmark, Institution],
 ] as const;
+
 function App() {
   const [bn, setBn] = useState(false);
   return (
@@ -34,10 +37,12 @@ function App() {
     </Language.Provider>
   );
 }
+
 function Shell({ toggle }: { toggle: () => void }) {
   const { bn, t } = useText();
-  const [hash, setHash] = useState(location.hash.slice(1)),
-    [menu, setMenu] = useState(false);
+  const [hash, setHash] = useState(location.hash.slice(1));
+  const [menu, setMenu] = useState(false);
+
   useEffect(() => {
     const update = () => {
       setHash(location.hash.slice(1));
@@ -46,17 +51,35 @@ function Shell({ toggle }: { toggle: () => void }) {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  const view = views.find((v) => v[0] === hash);
+
+  const viewIndex = views.findIndex((v) => v[0] === hash);
+  const view = viewIndex >= 0 ? views[viewIndex] : undefined;
+
   useEffect(() => {
     document.documentElement.lang = bn ? "bn" : "en";
     document.title = (view ? t(view[1]) : t("headline")) + " | ArthoSetu AI";
   }, [view, bn, t]);
+
   useEffect(() => {
+    if (view || !hash || hash === "home") {
+      window.scrollTo(0, 0);
+      return;
+    }
     const section = document.getElementById(hash);
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [hash]);
+  }, [hash, view]);
+
   const Page = view?.[3];
+  const prevStep: [string, Key] =
+    viewIndex > 0
+      ? [views[viewIndex - 1][0], views[viewIndex - 1][1]]
+      : ["home", "home"];
+  const nextStep: [string, Key] =
+    viewIndex >= 0 && viewIndex < views.length - 1
+      ? [views[viewIndex + 1][0], views[viewIndex + 1][1]]
+      : ["home", "backHome"];
+
   return (
     <>
       <a
@@ -74,11 +97,20 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Brand />
           <nav className={menu ? "open" : ""} aria-label={t("menu")}>
             {(["home", "how", "features", "impact", "about"] as const).map(
-              (k) => (
-                <a href={"#" + k} onClick={() => setMenu(false)} key={k}>
-                  {t(k)}
-                </a>
-              ),
+              (k) => {
+                const isCurrent =
+                  !view && (hash === k || (!hash && k === "home"));
+                return (
+                  <a
+                    href={"#" + k}
+                    aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => setMenu(false)}
+                    key={k}
+                  >
+                    {t(k)}
+                  </a>
+                );
+              },
             )}
           </nav>
           <button className="language" onClick={toggle}>
@@ -126,6 +158,12 @@ function Shell({ toggle }: { toggle: () => void }) {
               </p>
             </div>
             <Page key={hash} />
+            <GuidedNav
+              step={viewIndex + 1}
+              total={views.length}
+              prev={prevStep}
+              next={nextStep}
+            />
           </div>
         ) : (
           <Home />
@@ -135,6 +173,7 @@ function Shell({ toggle }: { toggle: () => void }) {
     </>
   );
 }
+
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

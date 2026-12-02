@@ -4,6 +4,7 @@
   "revenue": 45000,
   "business": 28000,
   "household": 9000,
+  "nonLoanExpenses": 37000,
   "existing": 3000,
   "cash": 5000,
   "expenses": 40000,
@@ -33,5 +34,13 @@
     "consented": 14,
     "flags": 3,
     "pending": 5
+  },
+  "economics": {
+    "subscription": 30000,
+    "servingCost": 7500,
+    "contribution": 22500,
+    "marginPercent": 75,
+    "fixedCost": 315000,
+    "breakEvenCustomers": 14
   }
 }

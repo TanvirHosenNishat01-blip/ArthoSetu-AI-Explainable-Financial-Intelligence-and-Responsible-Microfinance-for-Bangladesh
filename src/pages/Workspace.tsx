@@ -1,4 +1,4 @@
-import { entries } from "../demo/entries";
+import { entries, portfolioCases } from "../demo/entries";
 import { useState } from "react";
 import {
   BookOpen,
@@ -7,40 +7,69 @@ import {
   ContactRound,
   Scale,
   Wallet,
+  Search,
+  CheckCircle2,
+  AlertCircle,
+  Info,
+  Eye,
+  Plus,
+  Building2,
 } from "lucide-react";
-import { Breakdown, Chart, Metrics, Modal, f, useText } from "../components/UI";
+import {
+  AllocationBar,
+  Breakdown,
+  Chart,
+  Metrics,
+  Modal,
+  f,
+  useText,
+} from "../components/UI";
 import type { Key } from "../i18n/copy";
+
 export function Dashboard() {
   const { t, num, money } = useText();
   return (
     <>
       <Metrics
-        items={(["revenue", "expenses", "cash"] as const).map((k) => [
-          k,
-          money(f[k]),
-        ])}
+        items={[
+          ["revenue", money(f.revenue)],
+          ["expenses", money(f.expenses), "outflowNote", "default"],
+          ["cash", money(f.cash), "cashNote", "accent"],
+        ]}
       />
       <div className="two">
         <article className="card">
-          <Chart />
-          <p>
-            {t("complete")} · <b>{num(f.complete)}%</b>
-          </p>
+          <Chart showNote />
+          <div className="completeRow">
+            <span>{t("complete")}</span>
+            <b className="num">{num(f.complete)}%</b>
+          </div>
           <progress aria-label={t("complete")} max="100" value={f.complete} />
         </article>
         <article className="card">
           <h2>{t("monthly")}</h2>
+          <AllocationBar />
           <Breakdown />
         </article>
       </div>
       <div className="two">
         <article className="card">
           <h2>{t("examples")}</h2>
-          <ul>
-            {(["i1", "i2", "i3"] as const).map((k) => (
-              <li key={k}>{t(k)}</li>
-            ))}
+          <ul className="insightList">
+            <li>
+              <CheckCircle2 size={18} className="ic-good" />
+              <span>{t("i1")}</span>
+            </li>
+            <li>
+              <Info size={18} className="ic-mid" />
+              <span>{t("i2")}</span>
+            </li>
+            <li>
+              <AlertCircle size={18} className="ic-warn" />
+              <span>{t("i3")}</span>
+            </li>
           </ul>
+          <p className="hintLine">{t("nextStepHint")}</p>
         </article>
         <article className="card">
           <h2>{t("quick")}</h2>
@@ -63,89 +92,169 @@ export function Dashboard() {
     </>
   );
 }
+
 export function Ledger() {
   const { t, money, num } = useText();
-  const [filter, setFilter] = useState("all"),
-    [open, setOpen] = useState(false);
+  const [filter, setFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  const [openAdd, setOpenAdd] = useState(false);
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleEntries = entries.filter((e) => {
+    if (filter !== "all" && filter !== e[5]) return false;
+    if (!normalizedQuery) return true;
+    const haystack = [t(e[1]), t(e[2]), t(e[3])].join(" ").toLowerCase();
+    return haystack.includes(normalizedQuery);
+  });
+
+  const selectedEntry = entries.find((e) => e[0] === selectedDay) ?? null;
+
   return (
     <>
       <Metrics
-        items={(["revenue", "expenses", "existing", "cash"] as const).map(
-          (k) => [k, money(f[k])],
-        )}
+        items={[
+          ["revenue", money(f.revenue)],
+          ["nonLoanExpenses", money(f.nonLoanExpenses)],
+          ["existing", money(f.existing)],
+          ["cash", money(f.cash), undefined, "accent"],
+        ]}
       />
       <article className="card">
         <div className="row">
-          <h2>{t("transactions")}</h2>
-          <button className="primary" onClick={() => setOpen(true)}>
+          <div>
+            <h2>{t("transactions")}</h2>
+            <p className="subCopy">{t("partial")}</p>
+          </div>
+          <button className="primary" onClick={() => setOpenAdd(true)}>
+            <Plus size={16} />
             {t("add")}
           </button>
         </div>
-        <p>{t("partial")}</p>
-        <label>
-          {t("type")}{" "}
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-            {(["all", "income", "expenses"] as const).map((k) => (
-              <option value={k} key={k}>
-                {t(k)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div
-          className="tableWrap"
-          tabIndex={0}
-          role="region"
-          aria-label={t("transactions")}
-        >
-          <table>
-            <thead>
-              <tr>
-                {(
-                  [
-                    "date",
-                    "description",
-                    "category",
-                    "method",
-                    "amount",
-                    "type",
-                  ] as const
-                ).map((k) => (
-                  <th key={k}>{t(k)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {entries
-                .filter((e) => filter === "all" || filter === e[5])
-                .map(([day, desc, cat, method, amount, type]) => (
+
+        <div className="ledgerControls">
+          <label className="controlField">
+            <span>{t("type")}</span>
+            <select
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              aria-label={t("type")}
+            >
+              {(["all", "income", "expenses"] as const).map((k) => (
+                <option value={k} key={k}>
+                  {t(k)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="searchBox">
+            <Search size={16} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("searchPlaceholder")}
+              aria-label={t("searchPlaceholder")}
+            />
+          </div>
+        </div>
+
+        {visibleEntries.length === 0 ? (
+          <div className="emptyState" role="status">
+            <p>{t("emptySearch")}</p>
+            <button
+              className="secondary"
+              onClick={() => {
+                setFilter("all");
+                setQuery("");
+              }}
+            >
+              {t("resetFilter")}
+            </button>
+          </div>
+        ) : (
+          <div
+            className="tableWrap"
+            tabIndex={0}
+            role="region"
+            aria-label={t("transactions")}
+          >
+            <table>
+              <thead>
+                <tr>
+                  {(
+                    [
+                      "date",
+                      "description",
+                      "category",
+                      "method",
+                      "amount",
+                      "type",
+                      "viewEntry",
+                    ] as const
+                  ).map((k) => (
+                    <th key={k}>{t(k)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {visibleEntries.map(([day, desc, cat, method, amount, type]) => (
                   <tr key={day}>
-                    <td>
+                    <td className="nowrap">
                       {num(day)} {t("novShort")}
                     </td>
                     <th scope="row">{t(desc)}</th>
                     <td>{t(cat)}</td>
-                    <td>{t(method)}</td>
-                    <td>{money(amount)}</td>
-                    <td>{t(type)}</td>
+                    <td>
+                      <span className="chip">{t(method)}</span>
+                    </td>
+                    <td
+                      className={
+                        "num nowrap " +
+                        (type === "income" ? "amtIn" : "amtOut")
+                      }
+                    >
+                      {type === "income" ? "+" : "−"}
+                      {money(amount)}
+                    </td>
+                    <td>
+                      <span className={"badge badge-" + type}>
+                        {t(type === "income" ? "income" : "outflowShort")}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        className="ghostBtn"
+                        onClick={() => setSelectedDay(day)}
+                        aria-label={`${t("viewEntry")} · ${t(desc)}`}
+                      >
+                        <Eye size={15} />
+                        {t("viewEntry")}
+                      </button>
+                    </td>
                   </tr>
                 ))}
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        )}
       </article>
-      {open && (
-        <Modal title={t("add")} onClose={() => setOpen(false)}>
-          <p>{t("only")}</p>
-          <label>
+
+      {openAdd && (
+        <Modal title={t("add")} onClose={() => setOpenAdd(false)}>
+          <div className="wireBadge">
+            <ShieldCheck size={16} />
+            {t("only")}
+          </div>
+          <label className="formLabel">
             {t("description")}
             <input readOnly value={t("sales")} />
           </label>
-          <label>
+          <label className="formLabel">
             {t("amount")}
             <input readOnly value={money(3200)} />
           </label>
-          <label>
+          <label className="formLabel">
             {t("method")}
             <select defaultValue="bkash">
               {(["cashMethod", "bkash", "nagad", "bank"] as const).map((k) => (
@@ -157,88 +266,214 @@ export function Ledger() {
           </label>
         </Modal>
       )}
+
+      {selectedEntry && (
+        <Modal
+          title={t("entryDetailTitle")}
+          onClose={() => setSelectedDay(null)}
+        >
+          <div className="wireBadge">
+            <Info size={16} />
+            {t("only")}
+          </div>
+          <dl>
+            <div>
+              <dt>{t("date")}</dt>
+              <dd>
+                {num(selectedEntry[0])} {t("novShort")} · {t("period")}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("description")}</dt>
+              <dd>{t(selectedEntry[1])}</dd>
+            </div>
+            <div>
+              <dt>{t("category")}</dt>
+              <dd>{t(selectedEntry[2])}</dd>
+            </div>
+            <div>
+              <dt>{t("method")}</dt>
+              <dd>{t(selectedEntry[3])}</dd>
+            </div>
+            <div className="dlTotal">
+              <dt>{t("amount")}</dt>
+              <dd className="num">{money(selectedEntry[4])}</dd>
+            </div>
+          </dl>
+          <p className="modalNote">{t(selectedEntry[6])}</p>
+        </Modal>
+      )}
     </>
   );
 }
+
 export function Passport() {
-  const { t, num } = useText();
+  const { t, num, money } = useText();
   const [active, setActive] = useState(true);
+
   return (
     <>
       <article className="passportBanner">
-        <div>
-          <small>
-            {t("passport")} · {f.id}
-          </small>
+        <div className="passportId">
+          <div className="passportTopRow">
+            <span className="idPill">
+              {t("passport")} · {f.id}
+            </span>
+            <span className={"statusPill " + (active ? "pillOn" : "pillOff")}>
+              {t(active ? "active" : "revoked")}
+            </span>
+          </div>
           <h2>{t("rahima")}</h2>
-          {t("identity")}
+          <p className="passportMeta">
+            {t("identity")} · {t("period")}
+          </p>
+          <div className="passportQuickStats">
+            <div>
+              <small>{t("revenue")}</small>
+              <strong className="num">{money(f.revenue)}</strong>
+            </div>
+            <div>
+              <small>{t("existing")}</small>
+              <strong className="num">{money(f.existing)}</strong>
+            </div>
+            <div>
+              <small>{t("cash")}</small>
+              <strong className="num">{money(f.cash)}</strong>
+            </div>
+          </div>
         </div>
-        <div>
-          <ContactRound size={36} />
-          <strong>{num(f.complete)}%</strong>
-          {t("complete")}
+        <div className="passportGaugeWrap">
+          <div
+            className="ringGauge"
+            style={{ "--pct": f.complete + "%" } as React.CSSProperties}
+            aria-label={`${t("complete")} ${num(f.complete)}%`}
+          >
+            <div className="ringInner">
+              <strong className="num">{num(f.complete)}%</strong>
+            </div>
+          </div>
+          <span className="gaugeLabel">{t("complete")}</span>
           <small>{t("fixed")}</small>
         </div>
       </article>
+
+      <div className="infoStrip">
+        <Info size={17} />
+        <span>{t("completeNote")}</span>
+      </div>
+
       <div className="two">
         <article className="card">
           <h2>{t("monthly")}</h2>
+          <AllocationBar />
           <Breakdown />
         </article>
         <article className="card">
-          <h2>{t("factors")}</h2>
-          <h3>
-            <ShieldCheck />
-            {t("positive")}
-          </h3>
-          <p>{t("positives")}</p>
-          <h3>
-            <TriangleAlert />
-            {t("concerns")}
-          </h3>
-          <p>{t("negatives")}</p>
+          <div className="row">
+            <h2>{t("factors")}</h2>
+          </div>
+          <span className="conceptBadge">{t("conceptualTag")}</span>
+
+          <div className="factorGroup">
+            <h3 className="fgGood">
+              <ShieldCheck size={18} />
+              {t("positive")}
+            </h3>
+            <ul className="factorList goodList">
+              <li>{t("pos1")}</li>
+              <li>{t("pos2")}</li>
+            </ul>
+          </div>
+
+          <div className="factorGroup">
+            <h3 className="fgWarn">
+              <TriangleAlert size={18} />
+              {t("concerns")}
+            </h3>
+            <ul className="factorList warnList">
+              <li>{t("con1")}</li>
+              <li>{t("con2")}</li>
+              <li>{t("con3")}</li>
+              <li>{t("con4")}</li>
+            </ul>
+          </div>
         </article>
       </div>
-      <article className="card">
-        <h2>{t("consent")}</h2>
-        <p>
-          {t("partner")} · {t("duration")}
-        </p>
-        <p>
-          {t("revenue")} · {t("expenses")} · {t("existing")}
-        </p>
+
+      <article className="card consentCard">
         <div className="row">
-          <strong role="status">{t(active ? "active" : "revoked")}</strong>
-          <button onClick={() => setActive(!active)}>
+          <h2>{t("consent")}</h2>
+          <button
+            className={active ? "secondary" : "primary"}
+            onClick={() => setActive(!active)}
+          >
             {t(active ? "revoke" : "restore")}
           </button>
         </div>
+        <div className="consentGrid">
+          <div>
+            <small>{t("consentScopeLabel")}</small>
+            <b>{t("consentScopeValue")}</b>
+          </div>
+          <div>
+            <small>{t("consentOrgLabel")}</small>
+            <b>{t("partner")}</b>
+          </div>
+          <div>
+            <small>{t("consentDurLabel")}</small>
+            <b>{t("duration")}</b>
+          </div>
+          <div>
+            <small>{t("consentStatusLabel")}</small>
+            <strong
+              role="status"
+              className={active ? "statusActive" : "statusRevoked"}
+            >
+              {t(active ? "active" : "revoked")}
+            </strong>
+          </div>
+        </div>
       </article>
-      <p>{t("guarantee")}</p>
+
+      <p className="footNote">{t("guarantee")}</p>
     </>
   );
 }
+
 export function Loan() {
   const { t, num, money } = useText();
   const [stress, setStress] = useState(false);
   const s = stress ? f.stress : f.normal;
+
+  // Diverging scale centered at 0: max absolute value = 5000 -> 50% width per side
+  const scaleMax = 5500;
+  const compareRows: { label: Key; value: number; kind: "normal" | "stress" }[] = [
+    { label: "before", value: f.normal.before, kind: "normal" },
+    { label: "after", value: f.normal.after, kind: "normal" },
+    { label: "before", value: f.stress.before, kind: "stress" },
+    { label: "after", value: f.stress.after, kind: "stress" },
+  ];
+
   return (
     <>
       <article className="card">
-        <h2>{t("assumptions")}</h2>
+        <div className="row">
+          <h2>{t("assumptions")}</h2>
+          <span className="sharePill">
+            {t("share")}: <b className="num">{num(f.share)}%</b>
+          </span>
+        </div>
         <Metrics
           items={[
             ["principal", money(f.principal)],
             ["rate", num(f.rate) + "%"],
             ["months", num(f.months) + " " + t("monthUnit")],
-            ["payment", money(f.payment)],
+            ["payment", money(f.payment), undefined, "accent"],
           ]}
         />
-        <small>
-          {t("share")} · {num(f.share)}%
-        </small>
       </article>
-      <div className="switch">
+
+      <div className="switch" role="group" aria-label={t("compare")}>
         {(["normal", "stress"] as const).map((k) => (
           <button
             aria-pressed={stress === (k === "stress")}
@@ -249,25 +484,56 @@ export function Loan() {
           </button>
         ))}
       </div>
+
       <div className="two">
         <article
           className={"outcome " + (stress ? "shortfall" : "")}
           aria-live="polite"
         >
-          <Wallet />
-          <p>{t("after")}</p>
-          <strong>{money(s.after)}</strong>
+          <div className="outcomeTop">
+            <Wallet size={22} />
+            <span>{t("after")}</span>
+          </div>
+          <strong className="num">{money(s.after)}</strong>
           <h3>{t(stress ? "stressStatus" : "normalStatus")}</h3>
+          {stress && <p className="causeNote">{t("stressCause")}</p>}
+
           <hr />
-          <small>{t("compare")}</small>
-          {(["normal", "stress"] as const).map((k) => (
-            <div className="compare" key={k}>
-              <span>{t(k)}</span>
-              <b>{money(f[k].after)}</b>
-              <i className={k} />
-            </div>
-          ))}
+          <div className="divChartHeader">
+            <small>{t("compare")}</small>
+            <small>{t("zeroBaseline")}</small>
+          </div>
+          <div className="divChart">
+            {compareRows.map((row, idx) => {
+              const pct = Math.min(48, (Math.abs(row.value) / scaleMax) * 50);
+              const isNeg = row.value < 0;
+              return (
+                <div className="divRow" key={idx}>
+                  <div className="divMeta">
+                    <span>
+                      {t(row.kind)} · {t(row.label)}
+                    </span>
+                    <b className={"num " + (isNeg ? "negText" : "posText")}>
+                      {money(row.value)}
+                    </b>
+                  </div>
+                  <div className="divTrack" aria-hidden="true">
+                    <span className="zeroLine" />
+                    <i
+                      className={isNeg ? "barNeg" : "barPos"}
+                      style={
+                        isNeg
+                          ? { right: "50%", width: pct + "%" }
+                          : { left: "50%", width: pct + "%" }
+                      }
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </article>
+
         <article className="card">
           <h2>{t("monthly")}</h2>
           <dl>
@@ -282,48 +548,78 @@ export function Loan() {
                 ["after", s.after],
               ] as [Key, number][]
             ).map(([k, v]) => (
-              <div key={k}>
+              <div
+                key={k}
+                className={
+                  k === "before"
+                    ? "dlSubtotal"
+                    : k === "after"
+                      ? "dlTotal"
+                      : undefined
+                }
+              >
                 <dt>{t(k)}</dt>
-                <dd>{money(v)}</dd>
+                <dd className={"num " + (v < 0 ? "negText" : "")}>
+                  {money(v)}
+                </dd>
               </div>
             ))}
           </dl>
+          <p className="hintLine">{t("stressAssumpNote")}</p>
         </article>
       </div>
-      <p>{t("financialNotice")}</p>
+      <p className="footNote">{t("financialNotice")}</p>
     </>
   );
 }
+
 export function Institution() {
   const { t, num, money } = useText();
-  const [open, setOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const activeCase = portfolioCases.find((c) => c.id === selectedId) ?? null;
+
   return (
     <>
       <Metrics
-        items={(
-          [
-            ["consented", f.portfolio.consented],
-            ["flags", f.portfolio.flags],
-            ["pending", f.portfolio.pending],
-          ] as [Key, number][]
-        ).map(([k, n]) => [k, num(n)])}
+        items={[
+          ["consented", num(f.portfolio.consented), undefined, "accent"],
+          ["flags", num(f.portfolio.flags), undefined, "warn"],
+          ["pending", num(f.portfolio.pending)],
+        ]}
       />
+
       <article className="alert">
-        <TriangleAlert />
-        <div>
-          <small>{t("alert")}</small>
+        <div className="alertIcon">
+          <TriangleAlert size={22} />
+        </div>
+        <div className="alertContent">
+          <span className="alertTag">{t("alert")}</span>
           <h2>
             {f.id} · {t("rahimaShort")}
           </h2>
-          <p>
-            {t("issue")} {t("response")}
-          </p>
-          <button onClick={() => setOpen(true)}>{t("details")}</button>
+          <p>{t("issue")}</p>
+          <p className="alertActionText">{t("response")}</p>
+          <button
+            className="primary"
+            onClick={() => setSelectedId(f.id)}
+          >
+            {t("details")}
+          </button>
         </div>
       </article>
+
       <article className="card">
-        <h2>{t("portfolio")}</h2>
-        <p>{t("sample")}</p>
+        <div className="row">
+          <div>
+            <h2>{t("portfolio")}</h2>
+            <p className="subCopy">{t("sample")}</p>
+          </div>
+          <span className="chip">
+            <Building2 size={14} />
+            {t("partner")}
+          </span>
+        </div>
+
         <div
           className="tableWrap"
           tabIndex={0}
@@ -339,8 +635,9 @@ export function Institution() {
                     "category",
                     "complete",
                     "status",
-                    "consent",
+                    "consentStatusLabel",
                     "priority",
+                    "action",
                   ] as const
                 ).map((k) => (
                   <th key={k}>{t(k)}</th>
@@ -348,48 +645,95 @@ export function Institution() {
               </tr>
             </thead>
             <tbody>
-              {(
-                [
-                  [f.id, "retail", f.complete, "pressure", "high"],
-                  ["AS-108", "tailor", 93, "stable", "routine"],
-                  ["AS-112", "vendor", 88, "stable", "routine"],
-                ] as const
-              ).map(([id, cat, n, status, priority]) => (
-                <tr key={id}>
-                  <th scope="row">{id}</th>
-                  <td>{t(cat)}</td>
-                  <td>{num(n)}%</td>
-                  <td>{t(status)}</td>
-                  <td>{t("active")}</td>
-                  <td>{t(priority)}</td>
+              {portfolioCases.map((c) => (
+                <tr key={c.id}>
+                  <th scope="row" className="nowrap">
+                    {c.id} · {t(c.shortNameKey)}
+                  </th>
+                  <td>{t(c.categoryKey)}</td>
+                  <td className="num nowrap">{num(c.complete)}%</td>
+                  <td>
+                    <span
+                      className={
+                        "badge " + (c.flagged ? "badge-warn" : "badge-income")
+                      }
+                    >
+                      {t(c.statusKey)}
+                    </span>
+                  </td>
+                  <td>
+                    <span className="badge badge-consent">{t("active")}</span>
+                  </td>
+                  <td>
+                    <span
+                      className={
+                        "badge " + (c.flagged ? "badge-high" : "badge-routine")
+                      }
+                    >
+                      {t(c.priorityKey)}
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                      className="ghostBtn"
+                      onClick={() => setSelectedId(c.id)}
+                    >
+                      <Eye size={15} />
+                      {t("reviewBtn")}
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </article>
-      {open && (
+
+      {activeCase && (
         <Modal
-          title={f.id + " · " + t("rahima")}
-          onClose={() => setOpen(false)}
+          title={`${activeCase.id} · ${t(activeCase.nameKey)}`}
+          onClose={() => setSelectedId(null)}
         >
-          <small>
-            {t("pending")} · {t("active")}
-          </small>
-          <p>
-            {t("identity")} · {t("complete")} {num(f.complete)}%
+          <div className="modalMetaRow">
+            <span className="badge badge-consent">{t("active")}</span>
+            <span className="chip">{t(activeCase.identityKey)}</span>
+            <span className="chip">
+              {t("complete")}: {num(activeCase.complete)}%
+            </span>
+          </div>
+
+          <Breakdown data={activeCase} />
+
+          <div className="modalStressBox">
+            <small>{t("stress")}</small>
+            <strong
+              className={
+                "num " + (activeCase.stressAfter < 0 ? "negText" : "posText")
+              }
+            >
+              {t("after")}: {money(activeCase.stressAfter)}
+            </strong>
+          </div>
+
+          {activeCase.flagged && (
+            <div className="wireBadge">
+              <TriangleAlert size={16} />
+              {t("missing")}
+            </div>
+          )}
+
+          <div className="supportBox">
+            <h3>{t("supportOptionsTitle")}</h3>
+            <ul>
+              <li>{t("supportOpt1")}</li>
+              <li>{t("supportOpt2")}</li>
+              <li>{t("supportOpt3")}</li>
+            </ul>
+          </div>
+
+          <p className="modalNote">
+            {t("partner")} · {t("duration")} · {t("noAutoDecision")}
           </p>
-          <Breakdown />
-          <p>
-            {t("positives")} {t("negatives")}
-          </p>
-          <p>
-            {t("stress")} · {t("after")} <b>{money(f.stress.after)}</b>
-          </p>
-          <p>{t("missing")}</p>
-          <small>
-            {t("partner")} · {t("duration")}
-          </small>
         </Modal>
       )}
     </>
