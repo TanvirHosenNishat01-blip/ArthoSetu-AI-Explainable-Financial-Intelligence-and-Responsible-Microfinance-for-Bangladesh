@@ -1,10 +1,12 @@
 # ArthoSetu AI · অর্থসেতু
 
 **Explainable Financial Intelligence and Responsible Microfinance for Bangladesh**
-AIUB-Finovators · AETHERMIND 2026 · BRAC University Computer Club
-Round 1 preliminary prototype · FinTech and Financial Inclusion
 
-Bridging Financial Gaps, Empowering Bangladesh.
+`AIUB-Finovators` · `AETHERMIND 2026` · `BRAC University Computer Club` · `FinTech & Financial Inclusion` · `UN SDG 8.10 & 9.3`
+
+**Live Prototype:** https://arthosetu-ai.vercel.app/ *(public access, no login required)*
+
+*Bridging Financial Gaps, Empowering Bangladesh.*
 
 A micro-retailer in Bangladesh often records sales in a paper *halkhata*, pays suppliers over mobile financial services, and covers household costs from the same cash drawer. ArthoSetu AI proposes bringing these everyday records into a borrower-owned, consent-based Financial Passport so borrowers and field officers can understand real cash capacity before borrowing and spot potential strain early.
 
@@ -83,14 +85,13 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Alternatively set `BROWSER_PATH` to an installed Chromium/Edge executable and `PREVIEW_URL` to change the test origin. The browser suite runs **96 route/language/width checks** across all six routes at `320, 375, 430, 768, 1024, 1366, 1440, and 1920` pixels in both English and Bangla, verifies zero horizontal overflow and zero console errors, exercises guided navigation, keyboard entry, search/filters, empty states, modals, consent toggling, and scenario switching, and writes ten screenshots plus three pitch-deck selections.
+Alternatively set `BROWSER_PATH` to an installed Chromium/Edge executable and `PREVIEW_URL` to change the test origin. Unit verification (`npm test`) runs **6 financial reconciliation tests** (monthly cash flow, non-loan expenses, weekly chart totals, reducing-balance installment math, 15% stress shortfall, unit economics, and Digital Passbook reconciliation). The browser suite runs **96 route/language/width checks** across all six routes at `320, 375, 430, 768, 1024, 1366, 1440, and 1920` pixels in both English and Bangla, verifies zero horizontal overflow and zero console errors, exercises guided navigation, keyboard entry, receipt previews, reminder presets, search/filters, empty states, modals, consent toggling, and scenario switching, and writes ten screenshots plus three pitch-deck selections.
 
-## Vercel deployment
+## Live deployment (Vercel)
 
-1. Once authorized, push the local commits to the team’s public GitHub repository.
-2. In Vercel, choose **Add New → Project** and import the repository root.
-3. Select **Vite**, install with `npm ci`, build with `npm run build`, and publish `dist`. No environment variables or backend services are required.
-4. Open the public production URL in a signed-out browser, verify direct entry to `/#passport` and `/#institution`, switch languages, and confirm mobile rendering and prototype notices.
+- **Verified Public URL:** https://arthosetu-ai.vercel.app/
+- **Direct Demo Routes:** [Home](https://arthosetu-ai.vercel.app/#home) · [Borrower Dashboard & Passbook](https://arthosetu-ai.vercel.app/#borrower) · [Smart Financial Ledger](https://arthosetu-ai.vercel.app/#ledger) · [Financial Passport](https://arthosetu-ai.vercel.app/#passport) · [Loan Affordability](https://arthosetu-ai.vercel.app/#loan) · [Institution Dashboard](https://arthosetu-ai.vercel.app/#institution)
+- **Build Configuration:** Framework `Vite` · Install `npm ci` · Build `npm run build` · Output Directory `dist` · Environment Variables: none required.
 
 ## Competition scope and proposed future architecture
 
@@ -114,7 +115,7 @@ American International University-Bangladesh
 
 ## Tools, AI-assisted disclosure, and license
 
-- **AI-assisted development:** OpenAI Codex assisted with the initial static prototype, bilingual copy, fixtures, tests, and documentation. Google Antigravity assisted with the Round 1 enhancement pass (financial label corrections, Bangladesh evidence and market positioning sections, unit-economics display, flagship Financial Passport and diverging Loan Affordability visuals, guided walkthrough navigation, responsive polish, and expanded automated checks).
+- **AI-assisted development:** OpenAI Codex assisted with the initial static prototype, bilingual copy, fixtures, tests, and documentation. Google Antigravity assisted with the Round 1 enhancement and FinTech rulebook alignment pass (financial label corrections, Bangladesh evidence and market positioning sections, Problem 01 & 02 alignment, unit-economics display, Digital Microfinance Passbook and Smart Repayment Reminder previews, alternative financial data indicators, flagship Financial Passport and diverging Loan Affordability visuals, guided walkthrough navigation, responsive polish, and expanded automated checks).
 - **Stack:** React, TypeScript, Vite, CSS, Lucide React, and locally bundled Inter and Noto Sans Bengali variable fonts. Testing and QA use Node’s built-in test runner, Playwright, ESLint, and TypeScript.
 - **Assets:** The bridge mark and charts are drawn in code; team avatars are initials-based; screenshots are genuine browser captures. No fabricated photographs, external AI APIs, or live banking integrations were used.
 - **License:** [MIT License](LICENSE). Font license texts accompany the static build in `public/licenses/`.
