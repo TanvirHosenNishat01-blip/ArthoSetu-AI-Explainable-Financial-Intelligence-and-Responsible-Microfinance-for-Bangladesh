@@ -59,3 +59,12 @@ test("illustrative unit economics assumptions reconcile", () => {
     f.economics.breakEvenCustomers,
   );
 });
+
+test("digital passbook reconciles with existing monthly installments", () => {
+  const pb = f.passbook;
+  assert.equal(pb.weeklyInstallment * pb.totalInstallments, pb.originalAmount);
+  assert.equal(pb.weeklyInstallment * pb.paidInstallments, pb.paidAmount);
+  assert.equal(pb.originalAmount - pb.paidAmount, pb.remainingBalance);
+  assert.equal(pb.weeklyInstallment * 4, pb.monthlyEquivalent);
+  assert.equal(pb.monthlyEquivalent, f.existing);
+});

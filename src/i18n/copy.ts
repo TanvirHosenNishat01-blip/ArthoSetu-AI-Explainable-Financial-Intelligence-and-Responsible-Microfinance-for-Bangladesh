@@ -214,8 +214,8 @@ export const copy = {
   openLoan: ["Explore Loan Affordability", "কিস্তির সামর্থ্য দেখুন"],
   transactions: ["Selected November entries", "নভেম্বরের নির্বাচিত লেনদেন"],
   partial: [
-    "5 sample entries shown below. Summary cards above reflect the full November demonstration totals.",
-    "নিচে ৫টি নমুনা লেনদেন দেখানো হয়েছে। ওপরের কার্ডগুলোতে পুরো নভেম্বরের মোট হিসাব রয়েছে।",
+    "6 sample entries shown below (sales, stock, MFS, utility & repayment). Summary cards above reflect full November totals.",
+    "নিচে ৬টি নমুনা লেনদেন দেখানো হয়েছে (বিক্রি, পণ্য, এমএফএস, বিল ও কিস্তি)। ওপরের কার্ডে পুরো নভেম্বরের মোট হিসাব রয়েছে।",
   ],
   add: ["Add Transaction", "লেনদেন যোগ করুন"],
   only: [
@@ -428,5 +428,150 @@ export const copy = {
   prevStep: ["Previous", "পূর্ববর্তী"],
   nextStep: ["Next", "পরবর্তী"],
   backHome: ["Back to Overview", "প্রচ্ছদে ফিরুন"],
+
+  // Rulebook Alignment Section (Homepage)
+  alignOverline: ["AETHERMIND 2026 · FinTech Track", "AETHERMIND 2026 · ফিনটেক ট্র্যাক"],
+  alignTitle: [
+    "Addressing Bangladesh's Financial Inclusion Challenges",
+    "বাংলাদেশের আর্থিক অন্তর্ভুক্তির চ্যালেঞ্জ সমাধান",
+  ],
+  prob1Badge: ["Problem 01 · No Credit History", "সমস্যা ০১ · ক্রেডিট ইতিহাসের অভাব"],
+  prob1Title: ["No Credit History for Low-Income Workers", "নিম্নআয়ের কর্মীদের ক্রেডিট ইতিহাসের অভাব"],
+  prob1Desc: [
+    "Informal earners lack bank statements or salary slips, keeping creditworthiness invisible.",
+    "ব্যাংক স্টেটমেন্ট বা বেতনপত্র না থাকায় অনানুষ্ঠানিক ব্যবসায়ীদের আর্থিক সামর্থ্য অদৃশ্য থেকে যায়।",
+  ],
+  sol1Items: [
+    "Alternative Financial Data · Digital Halkhata · Financial Passport · Explainable Credit Readiness",
+    "বিকল্প আর্থিক তথ্য · ডিজিটাল হালখাতা · আর্থিক প্রোফাইল · ব্যাখ্যাযোগ্য ঋণ-প্রস্তুতি",
+  ],
+  prob2Badge: ["Problem 02 · Paper Collection & Risk", "সমস্যা ০২ · কাগজভিত্তিক আদায় ও ঝুঁকি"],
+  prob2Title: [
+    "Paper-Based Micro-Loan Collection & High Default Risk",
+    "কাগজভিত্তিক ক্ষুদ্রঋণ আদায় ও খেলাপি ঝুঁকি",
+  ],
+  prob2Desc: [
+    "Manual passbooks invite bookkeeping errors and hide repayment stress until defaults occur.",
+    "হাতে লেখা পাসবুকে হিসাবের ভুল হয় এবং কিস্তি বাকি না পড়া পর্যন্ত ঝুঁকি ধরা পড়ে না।",
+  ],
+  sol2Items: [
+    "Digital Passbook · Smart Repayment Reminders · Early Risk Alerts · Institutional Monitoring",
+    "ডিজিটাল পাসবুক · স্মার্ট কিস্তি রিমাইন্ডার · আগাম ঝুঁকি সংকেত · প্রাতিষ্ঠানিক পর্যবেক্ষণ",
+  ],
+  sdgAlignLink: ["Supports UN SDG Target 8.10", "জাতিসংঘ এসডিজি লক্ষ্য ৮.১০-এর সহায়ক"],
+
+  // Alternative Financial Data (Ledger & Passport)
+  utilityBill: ["Electricity bill (DESCO)", "বিদ্যুৎ বিল (ডেসকো)"],
+  entryNoteUtility: [
+    "Monthly shop utility bill paid via bKash — example alternative payment record.",
+    "বিকাশের মাধ্যমে পরিশোধিত দোকানের মাসিক বিদ্যুৎ বিল — বিকল্প আর্থিক তথ্যের নমুনা।",
+  ],
+  altSourcesTitle: ["Alternative financial data captured", "বিকল্প আর্থিক তথ্যের উৎস"],
+  altSrcHalkhata: ["Digital Halkhata sales", "ডিজিটাল হালখাতা বিক্রি"],
+  altSrcCash: ["Cash transactions", "নগদ লেনদেন"],
+  altSrcMfs: ["bKash & Nagad MFS", "বিকাশ ও নগদ লেনদেন"],
+  altSrcUtility: ["Utility bill history", "বিদ্যুৎ বিল পরিশোধ"],
+  altSrcRegularity: ["Income regularity", "আয়ের নিয়মিততা"],
+  altSrcRepay: ["Repayment history", "কিস্তি পরিশোধের ইতিহাস"],
+  altValHalkhata: ["4 weeks logged", "৪ সপ্তাহ নথিভুক্ত"],
+  altValCash: ["Shop & household split", "ব্যবসা ও সংসার আলাদা"],
+  altValMfs: ["Illustrative wallet records", "নমুনা মোবাইল লেনদেন"],
+  altValUtility: ["Paid on time (DESCO)", "সময়মতো পরিশোধ (ডেসকো)"],
+  altValRegularity: ["Weekly sales active", "সাপ্তাহিক বিক্রি নিয়মিত"],
+  altValRepay: ["20/36 paid · 0 overdue", "২০/৩৬ পরিশোধিত · ০ বকেয়া"],
+  altSummaryNote: [
+    "Helps underserved workers demonstrate real cash capacity without conventional bank statements or salary slips.",
+    "ব্যাংক স্টেটমেন্ট বা বেতনপত্র ছাড়াই ক্ষুদ্র ব্যবসায়ীদের প্রকৃত নগদ সামর্থ্য তুলে ধরতে সহায়তা করে।",
+  ],
+  uncertaintyTitle: ["Uncertainty & insufficient-data warning", "অনিশ্চয়তা ও অসম্পূর্ণ তথ্যের সতর্কতা"],
+  uncertaintyBody: [
+    "14% of monthly entries are missing. Confirm unrecorded cash gaps with the borrower — conceptual credit readiness only, not an AI credit score.",
+    "মাসিক তথ্যের ১৪% অসম্পূর্ণ। সিদ্ধান্তের আগে নগদ হিসাবের ঘাটতি যাচাই করুন — এটি ধারণাগত প্রস্তুতি, এআই ক্রেডিট স্কোর নয়।",
+  ],
+
+  // Digital Microfinance Passbook
+  passbookTitle: ["Digital Microfinance Passbook", "ডিজিটাল ক্ষুদ্রঋণ পাসবুক"],
+  passbookSub: [
+    "Fictional active loan · Weekly ৳750 × 4 = ৳3,000/mo existing installment",
+    "কাল্পনিক চলতি ঋণ · সাপ্তাহিক ৳৭৫০ × ৪ = ৳৩,০০০/মাস চলতি কিস্তি",
+  ],
+  pbOriginal: ["Original loan", "মোট ঋণ"],
+  pbRemaining: ["Remaining balance", "বাকি পাওনা"],
+  pbWeekly: ["Weekly installment", "সাপ্তাহিক কিস্তি"],
+  pbPaid: ["Paid installments", "পরিশোধিত কিস্তি"],
+  pbNextDue: ["Next due date", "পরবর্তী কিস্তির তারিখ"],
+  pbNextDueVal: ["5 Dec 2026", "৫ ডিসেম্বর ২০২৬"],
+  pbOverdue: ["Overdue", "বকেয়া কিস্তি"],
+  pbHistory: ["Recent November repayments", "নভেম্বরের কিস্তি পরিশোধের তালিকা"],
+  pbInstallmentNo: ["No.", "নং"],
+  pbReceiptCol: ["Receipt", "রসিদ"],
+  pbStatusPaid: ["Paid", "পরিশোধিত"],
+  pbViewReceipt: ["Receipt", "রসিদ দেখুন"],
+  receiptModalTitle: ["Digital Payment Receipt Preview", "ডিজিটাল পেমেন্ট রসিদ নমুনা"],
+  receiptPreviewNote: [
+    "UI Preview Only — Fictional digital receipt. No payment was processed.",
+    "শুধু নমুনা পর্দা — কাল্পনিক ডিজিটাল রসিদ। কোনো অর্থ লেনদেন হয়নি।",
+  ],
+  receiptIdLabel: ["Receipt ID", "রসিদ নম্বর"],
+  loanIdLabel: ["Loan account", "ঋণ হিসাব নম্বর"],
+  installmentCountLabel: ["Installment", "কিস্তি সংখ্যা"],
+
+  // Smart Repayment Reminder Preview
+  remindersTitle: ["Smart Repayment Reminder Preview", "স্মার্ট কিস্তি রিমাইন্ডার নমুনা"],
+  remindersDisclaimer: [
+    "Display preview only — No live SMS, push notifications, or scheduled alerts are sent.",
+    "শুধু প্রদর্শনীর নমুনা — কোনো বাস্তব এসএমএস, পুশ বা স্বয়ংক্রিয় বার্তা পাঠানো হয় না।",
+  ],
+  remTabUpcoming: ["Upcoming", "আসন্ন কিস্তি"],
+  remTabDueToday: ["Due today", "আজ পরিশোধের দিন"],
+  remTabMissed: ["Missed", "বকেয়া কিস্তি"],
+  remTabCashflow: ["Cash-flow alert", "নগদ চাপের সংকেত"],
+  remTabOfficer: ["Officer support", "কর্মকর্তার সহায়তা"],
+  remUpcomingTitle: ["Upcoming weekly installment · 5 Dec 2026", "আসন্ন সাপ্তাহিক কিস্তি · ৫ ডিসেম্বর ২০২৬"],
+  remUpcomingBody: [
+    "Friendly reminder: ৳750 installment (#21 of 36) for Loan ML-204 is due in 3 days.",
+    "সদয় অনুস্মারক: ঋণ ML-204-এর ২১তম কিস্তি ৳৭৫০ আগামী ৩ দিনের মধ্যে পরিশোধযোগ্য।",
+  ],
+  remDueTodayTitle: ["Payment due today · ৳750", "আজ কিস্তি পরিশোধের দিন · ৳৭৫০"],
+  remDueTodayBody: [
+    "Weekly installment ৳750 is due today. Pay via field collection or authorized channel to receive a digital receipt.",
+    "সাপ্তাহিক ৳৭৫০ কিস্তি আজ পরিশোধের দিন। পরিশোধের পর আপনার ডিজিটাল পাসবুকে রসিদ যুক্ত হবে।",
+  ],
+  remMissedTitle: ["Missed installment preview · Support available", "বকেয়া কিস্তির নমুনা · সহায়তা উপলব্ধ"],
+  remMissedBody: [
+    "If a ৳750 installment is missed, ArthoSetu prompts a calm check-in rather than punitive notices so you can plan with your officer.",
+    "কোনো ৳৭৫০ কিস্তি বাকি পড়লে কঠোর নোটিশের বদলে কর্মকর্তার সঙ্গে আলোচনার সহজ সুযোগ দেখানো হয়।",
+  ],
+  remCashflowTitle: ["Potential cash-flow difficulty · Hypothetical stress", "সম্ভাব্য নগদ চাপ · কাল্পনিক পরীক্ষা"],
+  remCashflowBody: [
+    "Under a 15% sales dip, available cash could turn negative before a new loan. Review Loan Affordability before borrowing.",
+    "আয় ১৫% কমলে নতুন ঋণের আগেই নগদ ঘাটতি হতে পারে। ঋণের আগে কিস্তির সামর্থ্য যাচাই করুন।",
+  ],
+  remOfficerTitle: ["Officer support request preview", "কর্মকর্তার সহায়তার অনুরোধ নমুনা"],
+  remOfficerBody: [
+    "Need to adjust collection timing or verify missing records? Request a supportive call from Savar Community Finance (preview only).",
+    "কিস্তির সময় সমন্বয় বা অসম্পূর্ণ হিসাব যাচাইয়ের জন্য কর্মকর্তার কল অনুরোধ করা যাবে (শুধু নমুনা)।",
+  ],
+
+  // Institution Enhancements
+  repayCol: ["Passbook status", "পাসবুক অবস্থা"],
+  riskBasisCol: ["Signal type", "সংকেতের ধরন"],
+  basisHypothetical: ["Hypothetical stress", "কাল্পনিক চাপ"],
+  basisObservedGood: ["Observed on-time", "পর্যবেক্ষিত নিয়মিত"],
+  basisObservedOverdue: ["Observed overdue", "পর্যবেক্ষিত বকেয়া"],
+  overdueObserved: ["1 overdue (observed)", "১টি বকেয়া (পর্যবেক্ষিত)"],
+  instOpsNote: [
+    "Proposed workflow: digital collection records and early signals aim to reduce manual bookkeeping errors and guide proactive borrower counseling (illustrative — no achieved default or cost reductions claimed).",
+    "প্রস্তাবিত প্রক্রিয়া: ডিজিটাল আদায় ও আগাম সংকেত খাতার ভুল কমাতে এবং আগেভাগে সহায়ক পরামর্শে ভূমিকা রাখতে পারে (ধারণাগত — অর্জিত ফলাফল দাবি করা হয়নি)।",
+  ],
+  distinctionBanner: [
+    "Observed fictional repayment records (e.g., AS-104: 0 overdue; AS-112: 1 overdue) are strictly separated from hypothetical stress scenarios (AS-104: −15% revenue test).",
+    "পর্যবেক্ষিত কাল্পনিক কিস্তি রেকর্ড (AS-104: ০ বকেয়া; AS-112: ১ বকেয়া) এবং কাল্পনিক চাপ পরীক্ষা (AS-104: আয় −১৫%) আলাদাভাবে দেখানো হয়েছে।",
+  ],
+  collectionPreviewTitle: ["Digital collection & passbook record", "ডিজিটাল আদায় ও পাসবুক রেকর্ড"],
+  counselingNote: [
+    "Proactive counseling focus: discuss cash-flow gaps and repayment flexibility early.",
+    "সহায়ক পরামর্শের লক্ষ্য: নগদ ঘাটতি ও কিস্তির নমনীয়তা নিয়ে আগেই আলোচনা করা।",
+  ],
 } as const;
 export type Key = keyof typeof copy;

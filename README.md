@@ -14,12 +14,12 @@ A micro-retailer in Bangladesh often records sales in a paper *halkhata*, pays s
 
 | Route | What visitors can do |
 | --- | --- |
-| `/#home` | Review Bangladesh market evidence, problem gaps, 5-stage consent journey, market positioning table, unit-economics assumptions, SDG 8.10 & 9.3 alignment, and team. |
-| `/#borrower` | Inspect Rahima Begum’s November summary (revenue, total cash outflow including installments, available cash), stacked allocation bar, reconciling weekly chart, and key observations. |
-| `/#ledger` | Review non-loan expenses vs. existing installments separately, filter/search selected November entries, inspect transaction detail previews, and open the unsaved Add Transaction wireframe. |
-| `/#passport` | Explore flagship profile `AS-104` with 86% record completeness gauge, non-credit-score notice, conceptual explainable factors, and interactive consent-sharing / revocation preview. |
+| `/#home` | Review Bangladesh market evidence, explicit FinTech Track Problem 01 & 02 alignment (SDG 8.10), 5-stage consent journey, market positioning table, unit-economics assumptions, and team. |
+| `/#borrower` | Inspect Rahima Begum’s November summary, stacked allocation bar, reconciling weekly chart, **Digital Microfinance Passbook** (`ML-204`, digital receipt previews), and interactive **Smart Repayment Reminder Preview**. |
+| `/#ledger` | Review non-loan expenses vs. existing installments separately, inspect alternative financial data sources (Digital Halkhata, Cash, bKash/Nagad, DESCO utility bill, repayments), filter/search 6 sample entries, and open previews. |
+| `/#passport` | Explore flagship profile `AS-104` with 86% record completeness gauge, 6 alternative financial data readiness indicators, insufficient-data/uncertainty warning, conceptual explainable factors, and interactive consent/revocation preview. |
 | `/#loan` | Compare a normal month against a fixed 15% revenue stress scenario with a diverging `৳0`-baseline cash flow chart and clear human-review guidance. |
-| `/#institution` | View demonstration portfolio counts (`14` consented, `3` early distress flags, `5` awaiting review), inspect the hypothetical stress alert for `AS-104`, and open structured human-review case modals. |
+| `/#institution` | View demonstration portfolio counts (`14` consented, `3` early distress flags, `5` awaiting review), clearly separating observed repayment records (`AS-104`: `0` overdue; `AS-112`: `1` overdue) from hypothetical stress scenarios, with digital collection previews in each case modal. |
 
 A lightweight **Guided Demo** bar at the bottom of each workspace page lets judges step cleanly through all routes in 60–90 seconds. The language toggle switches between English and Bangla across every route, chart, and modal. Hash links support direct entry on static hosting, and browser refresh resets demo interactions.
 
@@ -33,7 +33,7 @@ A lightweight **Guided Demo** bar at the bottom of each workspace page lets judg
 
 ## Financial example
 
-Rahima Begum is a fictional micro-retailer in Savar (`AS-104`). All amounts are in Bangladeshi taka (BDT). November 2026 is an illustrative reporting period. The weekly chart reconciles exactly to `৳45,000` revenue and `৳40,000` total cash outflow (`৳37,000` business + household expenses plus `৳3,000` existing installments). The ledger displays a labeled 5-entry subset.
+Rahima Begum is a fictional micro-retailer in Savar (`AS-104`). All amounts are in Bangladeshi taka (BDT). November 2026 is an illustrative reporting period. The weekly chart reconciles exactly to `৳45,000` revenue and `৳40,000` total cash outflow (`৳37,000` business + household expenses plus `৳3,000` existing installments). Her Digital Microfinance Passbook (`ML-204`) reconciles directly to the existing `৳3,000`/month obligation (`৳750`/week × `4` weeks; `৳27,000` original loan across `36` weekly installments; `20` paid = `৳15,000`; `৳12,000` remaining; `0` overdue). The ledger displays a labeled 6-entry subset.
 
 | Monthly position | Normal | Sales down 15% |
 | --- | ---: | ---: |

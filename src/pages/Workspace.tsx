@@ -1,5 +1,10 @@
-import { entries, portfolioCases } from "../demo/entries";
-import { useState } from "react";
+import {
+  entries,
+  passbookPayments,
+  portfolioCases,
+  reminderPresets,
+} from "../demo/entries";
+import { useState, type CSSProperties } from "react";
 import {
   BookOpen,
   ShieldCheck,
@@ -14,6 +19,9 @@ import {
   Eye,
   Plus,
   Building2,
+  Receipt,
+  Bell,
+  FileCheck2,
 } from "lucide-react";
 import {
   AllocationBar,
@@ -28,6 +36,14 @@ import type { Key } from "../i18n/copy";
 
 export function Dashboard() {
   const { t, num, money } = useText();
+  const [receiptNo, setReceiptNo] = useState<number | null>(null);
+  const [remId, setRemId] = useState<string>(reminderPresets[0].id);
+
+  const selectedReceipt =
+    passbookPayments.find((p) => p.no === receiptNo) ?? null;
+  const activeReminder =
+    reminderPresets.find((r) => r.id === remId) ?? reminderPresets[0];
+
   return (
     <>
       <Metrics
@@ -52,43 +68,226 @@ export function Dashboard() {
           <Breakdown />
         </article>
       </div>
+
+      <article className="card">
+        <div className="row">
+          <div>
+            <h2>{t("passbookTitle")}</h2>
+            <p className="subCopy">{t("passbookSub")}</p>
+          </div>
+          <span className="chip">
+            <FileCheck2 size={14} />
+            {f.passbook.loanId}
+          </span>
+        </div>
+
+        <div className="passbookStats">
+          <div>
+            <small>{t("pbOriginal")}</small>
+            <strong className="num">{money(f.passbook.originalAmount)}</strong>
+          </div>
+          <div>
+            <small>{t("pbRemaining")}</small>
+            <strong className="num">
+              {money(f.passbook.remainingBalance)}
+            </strong>
+          </div>
+          <div>
+            <small>{t("pbWeekly")}</small>
+            <strong className="num">
+              {money(f.passbook.weeklyInstallment)}
+            </strong>
+          </div>
+          <div>
+            <small>{t("pbPaid")}</small>
+            <strong className="num">
+              {num(f.passbook.paidInstallments)} /{" "}
+              {num(f.passbook.totalInstallments)}
+            </strong>
+          </div>
+          <div>
+            <small>{t("pbNextDue")}</small>
+            <strong>{t("pbNextDueVal")}</strong>
+          </div>
+          <div>
+            <small>{t("pbOverdue")}</small>
+            <strong className="num posText">
+              {num(f.passbook.overdueInstallments)}
+            </strong>
+          </div>
+        </div>
+
+        <div
+          className="tableWrap"
+          tabIndex={0}
+          role="region"
+          aria-label={t("pbHistory")}
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>{t("pbInstallmentNo")}</th>
+                <th>{t("date")}</th>
+                <th>{t("method")}</th>
+                <th>{t("amount")}</th>
+                <th>{t("status")}</th>
+                <th>{t("pbReceiptCol")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {passbookPayments.map((p) => (
+                <tr key={p.no}>
+                  <th scope="row" className="num">
+                    #{num(p.no)}
+                  </th>
+                  <td className="nowrap">
+                    {num(p.day)} {t("novShort")}
+                  </td>
+                  <td>
+                    <span className="chip">{t(p.method)}</span>
+                  </td>
+                  <td className="num nowrap">{money(p.amount)}</td>
+                  <td>
+                    <span className="badge badge-income">
+                      {t("pbStatusPaid")}
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                      className="ghostBtn"
+                      onClick={() => setReceiptNo(p.no)}
+                    >
+                      <Receipt size={14} />
+                      {t("pbViewReceipt")}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
       <div className="two">
         <article className="card">
-          <h2>{t("examples")}</h2>
-          <ul className="insightList">
-            <li>
-              <CheckCircle2 size={18} className="ic-good" />
-              <span>{t("i1")}</span>
-            </li>
-            <li>
-              <Info size={18} className="ic-mid" />
-              <span>{t("i2")}</span>
-            </li>
-            <li>
-              <AlertCircle size={18} className="ic-warn" />
-              <span>{t("i3")}</span>
-            </li>
-          </ul>
-          <p className="hintLine">{t("nextStepHint")}</p>
-        </article>
-        <article className="card">
-          <h2>{t("quick")}</h2>
-          <div className="quick">
-            <a href="#ledger">
-              <BookOpen />
-              {t("viewLedger")}
-            </a>
-            <a href="#passport">
-              <ContactRound />
-              {t("openPassport")}
-            </a>
-            <a href="#loan">
-              <Scale />
-              {t("openLoan")}
-            </a>
+          <div className="row">
+            <h2>{t("remindersTitle")}</h2>
+            <Bell size={18} className="ic-mid" aria-hidden="true" />
           </div>
+          <div
+            className="remTabs"
+            role="tablist"
+            aria-label={t("remindersTitle")}
+          >
+            {reminderPresets.map((r) => (
+              <button
+                key={r.id}
+                role="tab"
+                aria-selected={r.id === activeReminder.id}
+                className={
+                  "remTab " + (r.id === activeReminder.id ? "remActive" : "")
+                }
+                onClick={() => setRemId(r.id)}
+              >
+                {t(r.tabKey)}
+              </button>
+            ))}
+          </div>
+          <div
+            className={"remPreview rem-" + activeReminder.tone}
+            role="tabpanel"
+            aria-live="polite"
+          >
+            <strong>{t(activeReminder.titleKey)}</strong>
+            <p>{t(activeReminder.bodyKey)}</p>
+          </div>
+          <small className="cardFootNote">{t("remindersDisclaimer")}</small>
         </article>
+
+        <div className="stackCol">
+          <article className="card">
+            <h2>{t("examples")}</h2>
+            <ul className="insightList">
+              <li>
+                <CheckCircle2 size={18} className="ic-good" />
+                <span>{t("i1")}</span>
+              </li>
+              <li>
+                <Info size={18} className="ic-mid" />
+                <span>{t("i2")}</span>
+              </li>
+              <li>
+                <AlertCircle size={18} className="ic-warn" />
+                <span>{t("i3")}</span>
+              </li>
+            </ul>
+            <p className="hintLine">{t("nextStepHint")}</p>
+          </article>
+          <article className="card">
+            <h2>{t("quick")}</h2>
+            <div className="quick">
+              <a href="#ledger">
+                <BookOpen />
+                {t("viewLedger")}
+              </a>
+              <a href="#passport">
+                <ContactRound />
+                {t("openPassport")}
+              </a>
+              <a href="#loan">
+                <Scale />
+                {t("openLoan")}
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
+
+      {selectedReceipt && (
+        <Modal
+          title={t("receiptModalTitle")}
+          onClose={() => setReceiptNo(null)}
+        >
+          <div className="wireBadge">
+            <ShieldCheck size={16} />
+            {t("receiptPreviewNote")}
+          </div>
+          <dl>
+            <div>
+              <dt>{t("receiptIdLabel")}</dt>
+              <dd className="num">{selectedReceipt.receiptId}</dd>
+            </div>
+            <div>
+              <dt>{t("loanIdLabel")}</dt>
+              <dd>
+                {f.passbook.loanId} · {t("rahima")}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("installmentCountLabel")}</dt>
+              <dd className="num">
+                #{num(selectedReceipt.no)} /{" "}
+                {num(f.passbook.totalInstallments)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("date")}</dt>
+              <dd>
+                {num(selectedReceipt.day)} {t("novShort")} · {t("period")}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("method")}</dt>
+              <dd>{t(selectedReceipt.method)}</dd>
+            </div>
+            <div className="dlTotal">
+              <dt>{t("amount")}</dt>
+              <dd className="num">{money(selectedReceipt.amount)}</dd>
+            </div>
+          </dl>
+          <p className="modalNote">{t("partner")}</p>
+        </Modal>
+      )}
     </>
   );
 }
@@ -130,6 +329,22 @@ export function Ledger() {
             <Plus size={16} />
             {t("add")}
           </button>
+        </div>
+
+        <div className="altChips" aria-label={t("altSourcesTitle")}>
+          {(
+            [
+              "altSrcHalkhata",
+              "altSrcCash",
+              "altSrcMfs",
+              "altSrcUtility",
+              "altSrcRepay",
+            ] as const
+          ).map((k) => (
+            <span className="chip" key={k}>
+              {t(k)}
+            </span>
+          ))}
         </div>
 
         <div className="ledgerControls">
@@ -311,6 +526,15 @@ export function Passport() {
   const { t, num, money } = useText();
   const [active, setActive] = useState(true);
 
+  const altSignals: [Key, Key][] = [
+    ["altSrcHalkhata", "altValHalkhata"],
+    ["altSrcCash", "altValCash"],
+    ["altSrcMfs", "altValMfs"],
+    ["altSrcUtility", "altValUtility"],
+    ["altSrcRegularity", "altValRegularity"],
+    ["altSrcRepay", "altValRepay"],
+  ];
+
   return (
     <>
       <article className="passportBanner">
@@ -345,7 +569,7 @@ export function Passport() {
         <div className="passportGaugeWrap">
           <div
             className="ringGauge"
-            style={{ "--pct": f.complete + "%" } as React.CSSProperties}
+            style={{ "--pct": f.complete + "%" } as CSSProperties}
             aria-label={`${t("complete")} ${num(f.complete)}%`}
           >
             <div className="ringInner">
@@ -362,6 +586,22 @@ export function Passport() {
         <span>{t("completeNote")}</span>
       </div>
 
+      <article className="card">
+        <div className="row">
+          <h2>{t("altSourcesTitle")}</h2>
+          <span className="conceptBadge">{t("conceptualTag")}</span>
+        </div>
+        <div className="altGrid">
+          {altSignals.map(([labelKey, valKey]) => (
+            <div className="altTile" key={labelKey}>
+              <small>{t(labelKey)}</small>
+              <b>{t(valKey)}</b>
+            </div>
+          ))}
+        </div>
+        <p className="subCopy">{t("altSummaryNote")}</p>
+      </article>
+
       <div className="two">
         <article className="card">
           <h2>{t("monthly")}</h2>
@@ -372,7 +612,6 @@ export function Passport() {
           <div className="row">
             <h2>{t("factors")}</h2>
           </div>
-          <span className="conceptBadge">{t("conceptualTag")}</span>
 
           <div className="factorGroup">
             <h3 className="fgGood">
@@ -396,6 +635,14 @@ export function Passport() {
               <li>{t("con3")}</li>
               <li>{t("con4")}</li>
             </ul>
+          </div>
+
+          <div className="wireBadge">
+            <AlertCircle size={16} />
+            <div>
+              <b>{t("uncertaintyTitle")}: </b>
+              {t("uncertaintyBody")}
+            </div>
           </div>
         </article>
       </div>
@@ -445,9 +692,12 @@ export function Loan() {
   const [stress, setStress] = useState(false);
   const s = stress ? f.stress : f.normal;
 
-  // Diverging scale centered at 0: max absolute value = 5000 -> 50% width per side
   const scaleMax = 5500;
-  const compareRows: { label: Key; value: number; kind: "normal" | "stress" }[] = [
+  const compareRows: {
+    label: Key;
+    value: number;
+    kind: "normal" | "stress";
+  }[] = [
     { label: "before", value: f.normal.before, kind: "normal" },
     { label: "after", value: f.normal.after, kind: "normal" },
     { label: "before", value: f.stress.before, kind: "stress" },
@@ -588,6 +838,11 @@ export function Institution() {
         ]}
       />
 
+      <div className="infoStrip">
+        <Info size={17} />
+        <span>{t("distinctionBanner")}</span>
+      </div>
+
       <article className="alert">
         <div className="alertIcon">
           <TriangleAlert size={22} />
@@ -599,10 +854,7 @@ export function Institution() {
           </h2>
           <p>{t("issue")}</p>
           <p className="alertActionText">{t("response")}</p>
-          <button
-            className="primary"
-            onClick={() => setSelectedId(f.id)}
-          >
+          <button className="primary" onClick={() => setSelectedId(f.id)}>
             {t("details")}
           </button>
         </div>
@@ -634,8 +886,8 @@ export function Institution() {
                     "id",
                     "category",
                     "complete",
-                    "status",
-                    "consentStatusLabel",
+                    "repayCol",
+                    "riskBasisCol",
                     "priority",
                     "action",
                   ] as const
@@ -652,17 +904,20 @@ export function Institution() {
                   </th>
                   <td>{t(c.categoryKey)}</td>
                   <td className="num nowrap">{num(c.complete)}%</td>
+                  <td className="num nowrap">
+                    {num(c.paidCount)}/{num(c.totalCount)} ·{" "}
+                    <span className={c.overdueCount > 0 ? "negText" : "posText"}>
+                      {num(c.overdueCount)} {t("pbOverdue")}
+                    </span>
+                  </td>
                   <td>
                     <span
                       className={
                         "badge " + (c.flagged ? "badge-warn" : "badge-income")
                       }
                     >
-                      {t(c.statusKey)}
+                      {t(c.riskBasisKey)}
                     </span>
-                  </td>
-                  <td>
-                    <span className="badge badge-consent">{t("active")}</span>
                   </td>
                   <td>
                     <span
@@ -687,6 +942,7 @@ export function Institution() {
             </tbody>
           </table>
         </div>
+        <p className="hintLine">{t("instOpsNote")}</p>
       </article>
 
       {activeCase && (
@@ -702,6 +958,37 @@ export function Institution() {
             </span>
           </div>
 
+          <div className="collectionBox">
+            <div className="row">
+              <strong>{t("collectionPreviewTitle")}</strong>
+              <span className="chip">
+                {activeCase.loanId} · {activeCase.lastReceipt}
+              </span>
+            </div>
+            <div className="collectionGrid">
+              <div>
+                <small>{t("pbPaid")}</small>
+                <b className="num">
+                  {num(activeCase.paidCount)} / {num(activeCase.totalCount)}
+                </b>
+              </div>
+              <div>
+                <small>{t("pbRemaining")}</small>
+                <b className="num">{money(activeCase.remainingBalance)}</b>
+              </div>
+              <div>
+                <small>{t("pbOverdue")}</small>
+                <b
+                  className={
+                    "num " + (activeCase.overdueCount > 0 ? "negText" : "posText")
+                  }
+                >
+                  {num(activeCase.overdueCount)}
+                </b>
+              </div>
+            </div>
+          </div>
+
           <Breakdown data={activeCase} />
 
           <div className="modalStressBox">
@@ -715,7 +1002,7 @@ export function Institution() {
             </strong>
           </div>
 
-          {activeCase.flagged && (
+          {activeCase.id === "AS-104" && (
             <div className="wireBadge">
               <TriangleAlert size={16} />
               {t("missing")}
@@ -724,6 +1011,7 @@ export function Institution() {
 
           <div className="supportBox">
             <h3>{t("supportOptionsTitle")}</h3>
+            <p className="modalNote">{t("counselingNote")}</p>
             <ul>
               <li>{t("supportOpt1")}</li>
               <li>{t("supportOpt2")}</li>

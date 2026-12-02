@@ -30,6 +30,18 @@
     [11500, 10000],
     [13500, 11600]
   ],
+  "passbook": {
+    "loanId": "ML-204",
+    "originalAmount": 27000,
+    "weeklyInstallment": 750,
+    "totalInstallments": 36,
+    "paidInstallments": 20,
+    "paidAmount": 15000,
+    "remainingBalance": 12000,
+    "overdueInstallments": 0,
+    "nextDueDay": 5,
+    "monthlyEquivalent": 3000
+  },
   "portfolio": {
     "consented": 14,
     "flags": 3,

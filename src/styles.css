@@ -432,6 +432,9 @@ header {
 }
 
 /* Weekly Chart */
+.row {
+  flex-wrap: wrap;
+}
 .chart figcaption,
 .row,
 .completion,
@@ -1676,8 +1679,156 @@ html[lang="bn"] .alertTag {
   letter-spacing: 0;
 }
 
+/* Rulebook Alignment Cards */
+.alignCard {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--emerald);
+}
+.alignCard .row {
+  flex-wrap: wrap;
+}
+.alignCard .badge {
+  white-space: normal;
+}
+.sdgMini {
+  font-size: 0.78rem;
+  font-weight: 660;
+  color: var(--teal);
+  text-decoration: none;
+}
+.sdgMini:hover {
+  text-decoration: underline;
+}
+.solBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #f0faf5;
+  border: 1px solid #cce7d9;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--midnight);
+}
+.solBox svg {
+  color: var(--teal);
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Digital Passbook, Reminders & Alternative Data */
+.passbookStats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.passbookStats > div {
+  background: #f6faf8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.passbookStats strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.05rem;
+  color: var(--midnight);
+}
+.remTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.remTab {
+  padding: 6px 11px;
+  font-size: 0.84rem;
+  border-radius: 99px;
+  background: #f3f7f5;
+  border: 1px solid var(--line);
+  color: #334155;
+}
+.remTab.remActive {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--white);
+}
+.remPreview {
+  border-radius: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  background: #f4f9f6;
+}
+.remPreview strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--midnight);
+  margin-bottom: 5px;
+}
+.remPreview p {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.remPreview.rem-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+.remPreview.rem-accent {
+  background: #ebfaf3;
+  border-color: #a9e3c8;
+}
+.stackCol {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.altChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.altGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.altTile {
+  background: #f6faf8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.altTile b {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9rem;
+  color: var(--midnight);
+}
+.collectionBox {
+  background: #f5faf7;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.collectionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.collectionGrid b {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--midnight);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1060px) {
+  .passbookStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .headInner {
     gap: 10px;
   }
@@ -1799,8 +1950,13 @@ html[lang="bn"] .alertTag {
   .three,
   .journey,
   .econGrid,
-  .consentGrid {
+  .consentGrid,
+  .altGrid,
+  .collectionGrid {
     grid-template-columns: 1fr;
+  }
+  .passbookStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .team {
     grid-template-columns: 1fr 1fr;

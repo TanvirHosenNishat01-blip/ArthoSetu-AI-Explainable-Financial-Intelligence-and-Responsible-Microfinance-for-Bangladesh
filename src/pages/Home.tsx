@@ -119,6 +119,58 @@ export function Home() {
       </section>
 
       <div className="content">
+        <section id="challenges">
+          <div className="overline">{t("alignOverline")}</div>
+          <h2>{t("alignTitle")}</h2>
+          <div className="two">
+            <article className="card alignCard">
+              <div className="row">
+                <span className="badge badge-income">{t("prob1Badge")}</span>
+                <a
+                  className="sdgMini"
+                  href="https://sdgs.un.org/goals/goal8"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("sdgAlignLink")}
+                </a>
+              </div>
+              <h3>{t("prob1Title")}</h3>
+              <p>{t("prob1Desc")}</p>
+              <div className="solBox">
+                <CheckCircle2 size={16} />
+                <span>{t("sol1Items")}</span>
+              </div>
+              <a className="cardLink" href="#passport">
+                {t("openPassport")} <ArrowRight size={14} />
+              </a>
+            </article>
+
+            <article className="card alignCard">
+              <div className="row">
+                <span className="badge badge-warn">{t("prob2Badge")}</span>
+                <a
+                  className="sdgMini"
+                  href="https://sdgs.un.org/goals/goal8"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("sdgAlignLink")}
+                </a>
+              </div>
+              <h3>{t("prob2Title")}</h3>
+              <p>{t("prob2Desc")}</p>
+              <div className="solBox">
+                <CheckCircle2 size={16} />
+                <span>{t("sol2Items")}</span>
+              </div>
+              <a className="cardLink" href="#institution">
+                {t("institutionDemo")} <ArrowRight size={14} />
+              </a>
+            </article>
+          </div>
+        </section>
+
         <section>
           <div className="overline">{t("problemOverline")}</div>
           <h2>{t("problem")}</h2>

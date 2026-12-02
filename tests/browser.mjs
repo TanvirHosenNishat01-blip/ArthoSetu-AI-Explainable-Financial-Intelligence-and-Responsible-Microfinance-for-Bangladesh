@@ -96,6 +96,17 @@ try {
     await clickLink("Borrower Dashboard", "borrower");
   }
 
+  // Verify Digital Passbook receipt preview & Smart Repayment Reminder switcher on Borrower Dashboard
+  await page.getByRole("button", { name: "Receipt" }).first().click();
+  assert.match(await page.locator("dialog").innerText(), /RC-204-20/);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  await page.getByRole("tab", { name: "Missed" }).click();
+  assert.match(
+    await page.getByRole("tabpanel").innerText(),
+    /Missed installment preview/,
+  );
+
   // Verify guided Next link from borrower -> ledger
   await page.locator(".guidedNav a.primary").click();
   await page.waitForURL("**/#ledger");
@@ -104,12 +115,12 @@ try {
   await page.locator("select").selectOption("income");
   assert.equal(await page.locator("tbody tr").count(), 2);
   await page.locator("select").selectOption("expenses");
-  assert.equal(await page.locator("tbody tr").count(), 3);
+  assert.equal(await page.locator("tbody tr").count(), 4);
   await page.locator("select").selectOption("all");
   await page.locator('input[type="search"]').fill("zzz-no-match");
   assert.equal(await page.locator(".emptyState").count(), 1);
   await page.getByRole("button", { name: "Reset filters" }).click();
-  assert.equal(await page.locator("tbody tr").count(), 5);
+  assert.equal(await page.locator("tbody tr").count(), 6);
   await page.locator("tbody tr button").first().click();
   assert.match(await page.locator("dialog").innerText(), /Shop sales/);
   await page.keyboard.press("Escape");
