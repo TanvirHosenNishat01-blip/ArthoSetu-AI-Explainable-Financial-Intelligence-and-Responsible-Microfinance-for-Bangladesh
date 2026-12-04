@@ -12,6 +12,11 @@ A micro-retailer in Bangladesh often records sales in a paper *halkhata*, pays s
 
 **Round 1 Concept Prototype — Demonstration data only. No live financial services or AI predictions. Backend, database, API, and AI/ML implementation are reserved for the officially permitted finalist development window.**
 
+### Homepage Hero & National Inclusion Context (`/#home`)
+
+![Homepage Hero and National Financial Inclusion Context](screenshots/home.png)
+*Live Round 1 landing screen featuring Rahima Begum’s fictional cash-flow preview and Bangladesh Bank (2025) / MRA (FY 2023–24) national sector context.*
+
 ## Explore the prototype
 
 | Route | What visitors can do |
@@ -25,13 +30,68 @@ A micro-retailer in Bangladesh often records sales in a paper *halkhata*, pays s
 
 A lightweight **Guided Demo** bar at the bottom of each workspace page lets judges step cleanly through all routes in 60–90 seconds. The language toggle switches between English and Bangla across every route, chart, and modal. Hash links support direct entry on static hosting, and browser refresh resets demo interactions.
 
-![ArthoSetu homepage hero](screenshots/home.png)
+## Prototype Screenshots
 
-![Bangladesh evidence and problem context](screenshots/home-evidence.png)
+All screenshots below are genuine browser captures of the Round 1 static prototype using fictional demonstration fixtures (`AS-104 · Rahima Begum`).
 
-![Financial passport with consent preview](screenshots/passport.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>1. Bangladesh Evidence &amp; FinTech Track Alignment (<code>/#home</code>)</strong><br />
+      <img src="screenshots/home-evidence.png" alt="Bangladesh Evidence and FinTech Track Alignment" width="100%" /><br />
+      <sub>Maps directly to Aethermind 2026 Track 2.4 Problem 01 (No Credit History) &amp; Problem 02 (Paper Collection &amp; High Default Risk) under UN SDG 8.10.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>2. Borrower Dashboard &amp; Digital Passbook (<code>/#borrower</code>)</strong><br />
+      <img src="screenshots/borrower.png" alt="Borrower Dashboard and Digital Microfinance Passbook" width="100%" /><br />
+      <sub>Monthly cash summary (<code>৳45,000</code> sales, <code>৳40,000</code> outflow, <code>৳5,000</code> net cash), reconciling weekly bars, and Digital Microfinance Passbook (<code>ML-204</code>).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>3. Smart Financial Ledger — Digital Halkhata (<code>/#ledger</code>)</strong><br />
+      <img src="screenshots/ledger.png" alt="Smart Financial Ledger and Alternative Data Entries" width="100%" /><br />
+      <sub>Separates business &amp; household expenses (<code>৳37,000</code>) from existing installments (<code>৳3,000</code>) across cash, bKash/Nagad, DESCO utility, and repayments.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>4. Consented Financial Passport — <code>AS-104</code> (<code>/#passport</code>)</strong><br />
+      <img src="screenshots/passport.png" alt="Consented Financial Passport with 86% Record Completeness" width="100%" /><br />
+      <sub>Displays <code>86%</code> record completeness (availability of records, not a credit score), 6 alternative financial signals, and revocable consent controls.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>5. Loan Affordability — Normal Month (<code>/#loan</code>)</strong><br />
+      <img src="screenshots/loan-normal.png" alt="Loan Affordability Normal Month Scenario" width="100%" /><br />
+      <sub>Illustrative <code>৳30,000</code> loan (<code>15%</code> p.a., 12 mo, <code>৳2,708/mo</code> EMI) leaving <code>+৳2,292</code> positive buffer in a normal month.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>6. Loan Affordability — 15% Revenue Stress Test (<code>/#loan</code>)</strong><br />
+      <img src="screenshots/loan-stress.png" alt="Loan Affordability 15% Revenue Stress Scenario" width="100%" /><br />
+      <sub>Under a hypothetical 15% sales dip, monthly cash drops to <code>−৳4,458</code>—triggering human officer review rather than automatic rejection.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>7. MFI Institution Dashboard &amp; Officer Triage (<code>/#institution</code>)</strong><br />
+      <img src="screenshots/institution.png" alt="MFI Institution Dashboard and Early Distress Triage" width="100%" /><br />
+      <sub>Portfolio triage (<code>14</code> consented, <code>3</code> flags, <code>5</code> pending) separating observed repayment status from hypothetical stress alerts.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong>8. Bilingual Bangla Interface — আর্থিক প্রোফাইল (<code>/#passport</code>)</strong><br />
+      <img src="screenshots/bangla-passport.png" alt="Bangla Interface of the Financial Passport" width="100%" /><br />
+      <sub>Full English / বাংলা toggle across navigation, Financial Passport, charts, and disclaimers using locally bundled Noto Sans Bengali fonts.</sub>
+    </td>
+  </tr>
+</table>
 
-[All ten browser captures](screenshots/) · [Three strongest selections for Slide 04](screenshots/pitch-deck/) (`borrower.png`, `passport.png`, `loan-stress.png`)
+<p align="center">
+  <strong>9. Mobile-First Responsive Borrower View (<code>375px</code> Viewport)</strong><br /><br />
+  <img src="screenshots/mobile-borrower.png" alt="Mobile Responsive Borrower Dashboard View" width="300" /><br />
+  <sub>Designed for everyday Android smartphone use by micro-retailers with zero horizontal overflow verified down to <code>320px</code>.</sub>
+</p>
+
+[Browse all ten raw captures](screenshots/) · [Curated Pitch Deck selections](screenshots/pitch-deck/) (`borrower.png`, `passport.png`, `loan-stress.png`)
 
 ## Financial example
 
